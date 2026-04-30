@@ -1,0 +1,138 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-whatsapp: var(--whatsapp);
+  --color-pink: var(--pink);
+  --color-pink-foreground: var(--pink-foreground);
+  --color-pink-glow: var(--pink-glow);
+  --font-sans: "Cairo", "Inter", system-ui, sans-serif;
+  --font-display: "Cairo", "Inter", system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Corevix brand: deep navy blue */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.22 0.05 255);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.05 255);
+
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.05 255);
+
+  /* Primary: deep navy #0a2b4e */
+  --primary: oklch(0.32 0.08 250);
+  --primary-foreground: oklch(0.98 0.005 250);
+  --primary-glow: oklch(0.5 0.15 250);
+
+  --secondary: oklch(0.96 0.01 250);
+  --secondary-foreground: oklch(0.22 0.05 255);
+
+  --muted: oklch(0.96 0.01 250);
+  --muted-foreground: oklch(0.5 0.03 255);
+
+  --accent: oklch(0.65 0.18 250);
+  --accent-foreground: oklch(0.98 0.005 250);
+
+  --destructive: oklch(0.6 0.22 27);
+  --destructive-foreground: oklch(0.98 0.005 250);
+
+  --border: oklch(0.92 0.01 255);
+  --input: oklch(0.92 0.01 255);
+  --ring: oklch(0.5 0.15 250);
+
+  --whatsapp: oklch(0.7 0.18 152);
+
+  /* Pink accent — secondary brand color */
+  --pink: oklch(0.7 0.21 350);
+  --pink-foreground: oklch(0.98 0.005 350);
+  --pink-glow: oklch(0.78 0.18 350);
+
+  --gradient-hero: linear-gradient(135deg, oklch(0.22 0.07 255) 0%, oklch(0.32 0.1 250) 45%, oklch(0.55 0.2 320) 100%);
+  --gradient-card: linear-gradient(145deg, oklch(0.98 0.005 250) 0%, oklch(0.95 0.015 250) 100%);
+  --gradient-accent: linear-gradient(135deg, oklch(0.45 0.14 250) 0%, oklch(0.7 0.21 350) 100%);
+  --shadow-elegant: 0 20px 60px -20px color-mix(in oklab, oklch(0.32 0.08 250) 35%, transparent);
+  --shadow-card: 0 8px 30px -10px color-mix(in oklab, oklch(0.22 0.05 255) 15%, transparent);
+  --shadow-glow: 0 0 40px color-mix(in oklab, oklch(0.7 0.21 350) 40%, transparent);
+}
+
+.dark {
+  --background: oklch(0.18 0.04 255);
+  --foreground: oklch(0.98 0.005 250);
+  --card: oklch(0.22 0.05 255);
+  --card-foreground: oklch(0.98 0.005 250);
+  --popover: oklch(0.22 0.05 255);
+  --popover-foreground: oklch(0.98 0.005 250);
+  --primary: oklch(0.6 0.16 250);
+  --primary-foreground: oklch(0.18 0.04 255);
+  --secondary: oklch(0.28 0.05 255);
+  --secondary-foreground: oklch(0.98 0.005 250);
+  --muted: oklch(0.28 0.05 255);
+  --muted-foreground: oklch(0.7 0.03 255);
+  --accent: oklch(0.6 0.16 250);
+  --accent-foreground: oklch(0.18 0.04 255);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.6 0.16 250);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html { direction: rtl; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.02em; }
+}
+
+@utility bg-gradient-hero { background: var(--gradient-hero); }
+@utility bg-gradient-card { background: var(--gradient-card); }
+@utility bg-gradient-accent { background: var(--gradient-accent); }
+@utility shadow-elegant { box-shadow: var(--shadow-elegant); }
+@utility shadow-card-soft { box-shadow: var(--shadow-card); }
+@utility shadow-glow { box-shadow: var(--shadow-glow); }
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@utility animate-float-soft { animation: float-soft 4s ease-in-out infinite; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@utility animate-fade-up { animation: fade-up 0.6s ease-out both; }
